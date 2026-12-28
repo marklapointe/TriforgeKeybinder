@@ -16,7 +16,7 @@ GREP_NO_MATCH=1
 
 # stop STATUS TEXT: the reason on standard error, then the exit status.
 stop() {
-	printf 'fork-links-test: %s\n' "$2" >/dev/stderr
+	printf 'fork-links-test: %s\n' "$2" >&2
 	exit "$1"
 }
 
@@ -37,8 +37,9 @@ found=$(git grep -noIiE "($upstream)$rest" -- ':/' ':(top,exclude)LICENSE' ':(to
 status=$?
 [ "$status" -eq 0 ] || [ "$status" -eq "$GREP_NO_MATCH" ] || stop "$CANNOT_LOOK" "git grep failed"
 
-# A link to a contributor's pull requests is a credit: they exist upstream only.
-found=$(printf '%s\n' "$found" | grep -v '/pulls?q=is%3Apr+author%3A' | grep .)
+# Two things exist upstream only: a contributor's pull requests (a credit) and
+# the wiki of the game (the guides), which GitHub does not copy to a fork.
+found=$(printf '%s\n' "$found" | grep -v -e '/pulls?q=is%3Apr+author%3A' -e ':Lejiww[/]Triforge/wiki$' | grep .)
 [ -z "$found" ] || stop "$UPSTREAM_FOUND" "FAIL, upstream is named instead of the forks:
 $found"
 echo "fork-links-test: ok"
