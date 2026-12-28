@@ -1,6 +1,6 @@
 # Keybind Manager
 
-A mod for [Triforge](https://github.com/Lejiww/Triforge) 1.0.4 (modding API 14.4).
+A mod for [Triforge](https://github.com/marklapointe/Triforge) 1.0.4 (modding API 14.4).
 
 It replaces **Change buttons** and **Turbo key** in Options > Controls with one table: **Action | KB&M | Controller**.
 
@@ -21,14 +21,14 @@ It replaces **Change buttons** and **Turbo key** in Options > Controls with one 
 
 ## Install
 
-**[Download KeybindManager-0.4.3.tfmod](https://github.com/Ficus117/TriforgeKeybinder/raw/main/download/KeybindManager-0.4.3.tfmod)**
+**[Download KeybindManager-0.4.3.tfmod](https://github.com/marklapointe/TriforgeKeybinder/raw/main/download/KeybindManager-0.4.3.tfmod)**
 
 In the Triforge launcher: **My mods** > **+ Add a .tfmod**, then **Install...** and tick a profile.
 In the game: **Options > Controls > Keybinds**. Your present buttons are kept until you change them.
 
 ## Which mods are listed
 
-- [Item Map and Checklist](https://github.com/Ficus117/LTTPItemChecklist). Use 1.1.0 or later to change all of its keys and buttons.
+- [Item Map and Checklist](https://github.com/marklapointe/LTTPItemChecklist). Use 1.1.0 or later to change all of its keys and buttons.
 - Any mod that uses `ModKey.cs` (below).
 
 Other mods are not listed, and their keys are not checked for conflicts. The one exception is the Randomizer: its
